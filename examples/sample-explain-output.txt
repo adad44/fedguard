@@ -1,0 +1,36 @@
+STATUS: NOT READY
+
+CRITICAL
+- [FG-SEC-004] Private key block detected
+  Description: Private key material pattern found in source-controlled content.
+  File: config/keys.env
+  Line: 4
+  Severity: CRITICAL
+  Remediation: Remove private key material from repository, rotate keys, and load keys from secure runtime secret storage.
+
+HIGH
+- [FG-ENC-002] Plaintext credential storage pattern detected
+  Description: Credential-like value appears to be stored unencrypted. Secret content is redacted.
+  File: app/.env
+  Line: 2
+  Severity: HIGH
+  Remediation: Store credentials in encrypted secret management systems and reference them at runtime.
+
+MEDIUM
+- [FG-ENC-001] Insecure HTTP URL detected
+  Description: HTTP endpoint reference found where encrypted HTTPS transport is expected.
+  File: deploy/config.yaml
+  Line: 11
+  Severity: MEDIUM
+  Remediation: Replace HTTP endpoints with HTTPS and enforce TLS in service/client configuration.
+
+LOW
+- None
+
+PASS
+- Not achieved (findings present).
+
+AI EXPLANATIONS (AI-generated; findings unchanged)
+- app/.env:2 [FG-ENC-002] This file appears to store credentials in plaintext. Store secrets in a protected secret manager and rotate current values.
+- config/keys.env:4 [FG-SEC-004] Private key material in source control is high risk. Revoke and rotate all impacted keys and load keys securely at runtime.
+- deploy/config.yaml:11 [FG-ENC-001] HTTP usage weakens transport security. Enforce TLS and verify all service endpoints use HTTPS.

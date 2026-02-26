@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FedGuard Dashboard - Compliance Monitoring</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 FedGuard Dashboard</h1>
+            <p>Enterprise Compliance Monitoring</p>
+        </header>
+
+        <div class="summary-cards" id="summary">
+            <div class="card loading">Loading...</div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h2>Compliance Status</h2>
+                <div class="status-chart" id="statusChart">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Findings by Severity</h2>
+                <div class="severity-chart" id="severityChart">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+
+            <div class="panel wide">
+                <h2>Compliance Trend (7 Days)</h2>
+                <div class="trend-chart" id="trendChart">
+                    <canvas id="trendCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="panel wide">
+                <h2>Recent Scans</h2>
+                <table class="reports-table" id="reportsTable">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Status</th>
+                            <th>Score</th>
+                            <th>Files</th>
+                            <th>Findings</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6" class="loading">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p>FedGuard Enterprise Dashboard • Offline • No Telemetry</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

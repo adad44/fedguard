@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  fedguard:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.hardened
+    image: fedguard:hardened-prod
+    container_name: fedguard
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped
+    environment:
+      FEDGUARD_SCAN_PATH: ${FEDGUARD_SCAN_PATH:-/workspace}
+      FEDGUARD_CONFIG_PATH: ${FEDGUARD_CONFIG_PATH:-/etc/fedguard/config.yaml}
+      FEDGUARD_FAIL_ON: ${FEDGUARD_FAIL_ON:-high}
+      FEDGUARD_SEVERITY: ${FEDGUARD_SEVERITY:-medium}
+      FEDGUARD_REPORT_FILE: ${FEDGUARD_REPORT_FILE:-/var/lib/fedguard/reports/latest.json}
+      FEDGUARD_SCAN_INTERVAL: ${FEDGUARD_SCAN_INTERVAL:-300}
+      FEDGUARD_QUIET: ${FEDGUARD_QUIET:-true}
+      FEDGUARD_NO_NETWORK: ${FEDGUARD_NO_NETWORK:-true}
+    volumes:
+      - ${TARGET_REPO_PATH:?set TARGET_REPO_PATH in deploy/.env.prod}:/workspace:ro
+      - ${FEDGUARD_CONFIG_FILE:?set FEDGUARD_CONFIG_FILE in deploy/.env.prod}:/etc/fedguard/config.yaml:ro
+      - ${FEDGUARD_REPORTS_PATH:-./data/reports}:/var/lib/fedguard/reports:rw
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /run:rw,noexec,nosuid,nodev,size=16m
+    healthcheck:
+      test: ["CMD-SHELL", "test -x /usr/local/bin/fedguard && test -d /var/lib/fedguard/reports"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    command:
+      - /usr/local/bin/entrypoint.sh

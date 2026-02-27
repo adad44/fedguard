@@ -1,0 +1,39 @@
+[Unit]
+Description=Fedguard hardened periodic compliance scan
+Documentation=https://github.com/adad44/fedguard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fedguard
+Group=fedguard
+EnvironmentFile=/etc/fedguard/fedguard.env
+ExecStart=/usr/local/bin/fedguard scan ${FEDGUARD_SCAN_PATH} --json --quiet --no-network --config ${FEDGUARD_CONFIG_PATH} --severity ${FEDGUARD_SEVERITY} --fail-on ${FEDGUARD_FAIL_ON}
+WorkingDirectory=/var/lib/fedguard
+
+# Systemd sandbox hardening
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectClock=true
+ProtectHome=true
+ProtectHostname=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/fedguard/reports
+ReadOnlyPaths=/etc/fedguard
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

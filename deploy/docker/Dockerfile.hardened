@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1.7
+
+FROM --platform=$BUILDPLATFORM golang:1.22-alpine AS build
+WORKDIR /src
+
+COPY go.mod ./
+COPY cmd ./cmd
+COPY internal ./internal
+
+ARG TARGETOS TARGETARCH
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
+    go build -trimpath -ldflags="-s -w -buildid=" -o /out/fedguard ./cmd/fedguard
+
+FROM alpine:3.21
+
+# Runtime hardening notes:
+# - Non-root user (uid/gid 10001)
+# - Read-only root filesystem expected from compose/systemd
+# - No package manager cache retained
+RUN addgroup -g 10001 -S fedguard \
+    && adduser -u 10001 -S -D -H -G fedguard fedguard \
+    && mkdir -p /var/lib/fedguard/reports /etc/fedguard \
+    && chown -R 10001:10001 /var/lib/fedguard /etc/fedguard
+
+COPY --from=build /out/fedguard /usr/local/bin/fedguard
+COPY deploy/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod 0555 /usr/local/bin/fedguard /usr/local/bin/entrypoint.sh
+
+USER 10001:10001
+WORKDIR /workspace
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

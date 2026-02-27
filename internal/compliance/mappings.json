@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "framework_versions": {
+    "nist_800_53": "rev5",
+    "cmmc_2_0": "level2",
+    "fedramp": "rev5-family"
+  },
+  "methodology": "Heuristic mapping from FedGuard deterministic rule intent to commonly aligned control references. Not an authoritative SSP/control assessment.",
+  "rules": {
+    "FG-SEC-001": {"nist_800_53": ["IA-5", "SC-28"], "cmmc_2_0": ["IA.L2-3.5.2", "SC.L2-3.13.8"], "fedramp_families": ["IA", "SC"], "confidence": "medium"},
+    "FG-SEC-002": {"nist_800_53": ["IA-5", "SC-28", "CM-6"], "cmmc_2_0": ["IA.L2-3.5.2", "SC.L2-3.13.8", "CM.L2-3.4.1"], "fedramp_families": ["IA", "SC", "CM"], "confidence": "medium"},
+    "FG-SEC-003": {"nist_800_53": ["IA-5", "AC-2", "IR-4"], "cmmc_2_0": ["IA.L2-3.5.3", "AC.L2-3.1.1", "IR.L2-3.6.1"], "fedramp_families": ["IA", "AC", "IR"], "confidence": "medium"},
+    "FG-SEC-004": {"nist_800_53": ["SC-12", "SC-28", "IA-5"], "cmmc_2_0": ["SC.L2-3.13.10", "SC.L2-3.13.8", "IA.L2-3.5.2"], "fedramp_families": ["SC", "IA"], "confidence": "high"},
+    "FG-SEC-005": {"nist_800_53": ["SI-4", "RA-5"], "cmmc_2_0": ["CA.L2-3.12.1", "RM.L2-3.11.1"], "fedramp_families": ["SI", "RA"], "confidence": "low"},
+
+    "FG-ENC-001": {"nist_800_53": ["SC-8", "SC-13"], "cmmc_2_0": ["SC.L2-3.13.8", "SC.L2-3.13.11"], "fedramp_families": ["SC"], "confidence": "high"},
+    "FG-ENC-002": {"nist_800_53": ["SC-28", "IA-5"], "cmmc_2_0": ["SC.L2-3.13.16", "IA.L2-3.5.2"], "fedramp_families": ["SC", "IA"], "confidence": "high"},
+    "FG-ENC-003": {"nist_800_53": ["SC-12", "SC-13", "CM-6"], "cmmc_2_0": ["SC.L2-3.13.10", "SC.L2-3.13.11", "CM.L2-3.4.1"], "fedramp_families": ["SC", "CM"], "confidence": "medium"},
+
+    "FG-LOG-001": {"nist_800_53": ["AU-2", "AU-6", "AU-12"], "cmmc_2_0": ["AU.L2-3.3.1", "AU.L2-3.3.6", "AU.L2-3.3.2"], "fedramp_families": ["AU"], "confidence": "high"},
+    "FG-LOG-002": {"nist_800_53": ["AU-3", "SI-11"], "cmmc_2_0": ["AU.L2-3.3.2", "SI.L2-3.14.1"], "fedramp_families": ["AU", "SI"], "confidence": "medium"},
+    "FG-LOG-003": {"nist_800_53": ["AU-12", "SI-4"], "cmmc_2_0": ["AU.L2-3.3.1", "CA.L2-3.12.1"], "fedramp_families": ["AU", "SI"], "confidence": "low"},
+
+    "FG-ACC-001": {"nist_800_53": ["IA-5", "AC-2"], "cmmc_2_0": ["IA.L2-3.5.2", "AC.L2-3.1.1"], "fedramp_families": ["IA", "AC"], "confidence": "high"},
+    "FG-ACC-002": {"nist_800_53": ["AC-3", "AC-17"], "cmmc_2_0": ["AC.L2-3.1.2", "AC.L2-3.1.12"], "fedramp_families": ["AC"], "confidence": "high"},
+    "FG-ACC-003": {"nist_800_53": ["IA-5"], "cmmc_2_0": ["IA.L2-3.5.7"], "fedramp_families": ["IA"], "confidence": "medium"},
+    "FG-ACC-004": {"nist_800_53": ["IA-5"], "cmmc_2_0": ["IA.L2-3.5.7"], "fedramp_families": ["IA"], "confidence": "medium"},
+    "FG-ACC-005": {"nist_800_53": ["IA-2", "AC-7"], "cmmc_2_0": ["IA.L2-3.5.3", "AC.L2-3.1.8"], "fedramp_families": ["IA", "AC"], "confidence": "low"}
+  }
+}

@@ -39,13 +39,22 @@ func (s Severity) Rank() int {
 
 // Finding is a deterministic scanner result.
 type Finding struct {
-	RuleID      string   `json:"rule_id"`
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	FilePath    string   `json:"file_path"`
-	Line        int      `json:"line"`
-	Severity    Severity `json:"severity"`
-	Remediation string   `json:"remediation"`
+	RuleID      string                `json:"rule_id"`
+	Title       string                `json:"title"`
+	Description string                `json:"description"`
+	FilePath    string                `json:"file_path"`
+	Line        int                   `json:"line"`
+	Severity    Severity              `json:"severity"`
+	Remediation string                `json:"remediation"`
+	Compliance  *ComplianceReferences `json:"compliance,omitempty"`
+}
+
+// ComplianceReferences links a finding to external control frameworks.
+type ComplianceReferences struct {
+	NIST80053       []string `json:"nist_800_53,omitempty"`
+	CMMC20          []string `json:"cmmc_2_0,omitempty"`
+	FedRAMPFamilies []string `json:"fedramp_families,omitempty"`
+	Confidence      string   `json:"confidence,omitempty"`
 }
 
 // Summary groups finding counts by severity.
@@ -77,16 +86,16 @@ type Explanation struct {
 
 // ScanReport is the canonical output schema.
 type ScanReport struct {
-	SchemaVersion string                  `json:"schema_version"`
-	GeneratedAt   string                  `json:"generated_at"`
-	TargetPath    string                  `json:"target_path"`
-	Status        string                  `json:"status"`
-	Score         int                     `json:"score"`
-	Summary       Summary                 `json:"summary"`
-	Findings      []Finding               `json:"findings"`
-	SkippedFiles  []SkippedFile           `json:"skipped_files,omitempty"`
-	Explanations  map[string]Explanation  `json:"explanations,omitempty"`
-	Metadata      map[string]string       `json:"metadata,omitempty"`
+	SchemaVersion string                 `json:"schema_version"`
+	GeneratedAt   string                 `json:"generated_at"`
+	TargetPath    string                 `json:"target_path"`
+	Status        string                 `json:"status"`
+	Score         int                    `json:"score"`
+	Summary       Summary                `json:"summary"`
+	Findings      []Finding              `json:"findings"`
+	SkippedFiles  []SkippedFile          `json:"skipped_files,omitempty"`
+	Explanations  map[string]Explanation `json:"explanations,omitempty"`
+	Metadata      map[string]string      `json:"metadata,omitempty"`
 }
 
 // ScoreBands controls status labels derived from weighted score.

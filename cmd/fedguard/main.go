@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"fedguard/internal/ai"
+	"fedguard/internal/compliance"
 	"fedguard/internal/config"
 	"fedguard/internal/report"
 	"fedguard/internal/rules"
@@ -66,6 +67,7 @@ func runScan(args []string) (int, error) {
 	cfgPath := fs.String("config", "", "Path to config file")
 	noNetwork := fs.Bool("no-network", false, "Disallow non-localhost AI hosts and keep execution offline-safe")
 	explain := fs.Bool("explain", false, "Generate AI explanations for deterministic findings")
+	complianceMap := fs.Bool("compliance-map", false, "Attach NIST/CMMC/FedRAMP control references to findings in JSON output")
 	ollamaHost := fs.String("ollama-host", "", "Local Ollama host (default from config or http://127.0.0.1:11434)")
 	ollamaModel := fs.String("ollama-model", "", "Ollama model name (default from config or llama3.1)")
 	aiTimeout := fs.Duration("ai-timeout", 0, "AI timeout (e.g. 20s)")
@@ -112,7 +114,15 @@ func runScan(args []string) (int, error) {
 		}
 		displayFindings = report.FilterAtOrAbove(displayFindings, sev)
 	}
-	
+
+	if *complianceMap {
+		catalog, err := compliance.LoadDefaultCatalog()
+		if err != nil {
+			return 1, err
+		}
+		displayFindings = applyComplianceMappings(displayFindings, catalog)
+	}
+
 	targetAbs, _ := filepath.Abs(root)
 	scanReport := report.ScanReport{
 		SchemaVersion: "1.0",
@@ -124,8 +134,8 @@ func runScan(args []string) (int, error) {
 		Findings:      displayFindings,
 		SkippedFiles:  result.SkippedFiles,
 		Metadata: map[string]string{
-			"engine":            "fedguard",
-			"deterministic":     "true",
+			"engine":             "fedguard",
+			"deterministic":      "true",
 			"scanned_file_count": fmt.Sprintf("%d", result.ScannedFiles),
 			"all_findings_count": fmt.Sprintf("%d", len(allFindings)),
 		},
@@ -135,6 +145,9 @@ func runScan(args []string) (int, error) {
 	}
 	if strings.TrimSpace(*severityFilter) != "" {
 		scanReport.Metadata["severity_filter"] = strings.ToLower(strings.TrimSpace(*severityFilter))
+	}
+	if *complianceMap {
+		scanReport.Metadata["compliance_map"] = "enabled"
 	}
 
 	if *explain {
@@ -252,8 +265,25 @@ func firstNonEmpty(values ...string) string {
 	return ""
 }
 
+func applyComplianceMappings(findings []report.Finding, catalog compliance.Catalog) []report.Finding {
+	mapped := make([]report.Finding, 0, len(findings))
+	for _, f := range findings {
+		f2 := f
+		if ref, ok := catalog.Rules[f.RuleID]; ok {
+			f2.Compliance = &report.ComplianceReferences{
+				NIST80053:       append([]string(nil), ref.NIST80053...),
+				CMMC20:          append([]string(nil), ref.CMMC20...),
+				FedRAMPFamilies: append([]string(nil), ref.FedRAMPFamilies...),
+				Confidence:      ref.Confidence,
+			}
+		}
+		mapped = append(mapped, f2)
+	}
+	return mapped
+}
+
 func printUsage(w io.Writer) {
-	fmt.Fprintln(w, `fedguard - deterministic gov compliance scanner
+	fmt.Fprint(w, `fedguard - deterministic gov compliance scanner
 
 Usage:
   fedguard scan <path> [flags]
@@ -267,6 +297,7 @@ Scan flags:
   --config <file>
   --no-network
   --explain
+  --compliance-map
   --ollama-host <url>
   --ollama-model <model>
   --ai-timeout <duration>

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-02-25T00:00:00Z",
+  "target_path": "/workspace/demo",
+  "status": "NOT READY",
+  "score": 60,
+  "summary": {
+    "critical": 1,
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "pass": 0,
+    "total": 3
+  },
+  "findings": [
+    {
+      "rule_id": "FG-SEC-004",
+      "title": "Private key block detected",
+      "description": "Private key material pattern found in source-controlled content.",
+      "file_path": "config/keys.env",
+      "line": 4,
+      "severity": "critical",
+      "remediation": "Remove private key material from repository, rotate keys, and load keys from secure runtime secret storage.",
+      "compliance": {
+        "nist_800_53": ["SC-12", "SC-28", "IA-5"],
+        "cmmc_2_0": ["SC.L2-3.13.10", "SC.L2-3.13.8", "IA.L2-3.5.2"],
+        "fedramp_families": ["SC", "IA"],
+        "confidence": "high"
+      }
+    },
+    {
+      "rule_id": "FG-ENC-002",
+      "title": "Plaintext credential storage pattern detected",
+      "description": "Credential-like value appears to be stored unencrypted. Secret content is redacted.",
+      "file_path": "app/.env",
+      "line": 2,
+      "severity": "high",
+      "remediation": "Store credentials in encrypted secret management systems and reference them at runtime.",
+      "compliance": {
+        "nist_800_53": ["SC-28", "IA-5"],
+        "cmmc_2_0": ["SC.L2-3.13.16", "IA.L2-3.5.2"],
+        "fedramp_families": ["SC", "IA"],
+        "confidence": "high"
+      }
+    },
+    {
+      "rule_id": "FG-ENC-001",
+      "title": "Insecure HTTP URL detected",
+      "description": "HTTP endpoint reference found where encrypted HTTPS transport is expected.",
+      "file_path": "deploy/config.yaml",
+      "line": 11,
+      "severity": "medium",
+      "remediation": "Replace HTTP endpoints with HTTPS and enforce TLS in service/client configuration.",
+      "compliance": {
+        "nist_800_53": ["SC-8", "SC-13"],
+        "cmmc_2_0": ["SC.L2-3.13.8", "SC.L2-3.13.11"],
+        "fedramp_families": ["SC"],
+        "confidence": "high"
+      }
+    }
+  ],
+  "metadata": {
+    "all_findings_count": "3",
+    "compliance_map": "enabled",
+    "deterministic": "true",
+    "engine": "fedguard",
+    "scanned_file_count": "23"
+  }
+}

@@ -23,6 +23,7 @@ Required/primary flags:
 - `--fail-on <critical|high|medium|low>`
 - `--config <path>`
 - `--no-network`
+- `--compliance-map` (attach NIST/CMMC/FedRAMP references to findings in JSON)
 
 Phase 2 flags:
 - `--explain`
@@ -34,6 +35,7 @@ Examples:
 ```bash
 fedguard scan .
 fedguard scan . --severity high --fail-on high --json
+fedguard scan . --json --compliance-map
 fedguard scan . --json --explain --ollama-model llama3.1
 ```
 
@@ -138,9 +140,20 @@ ai_timeout_seconds: 20
 /internal/report
 /internal/config
 /internal/ai
+/internal/compliance
 ```
 
 Rule engine is modular via `rules.Rule` interface and `rules.DefaultRules()` registry.
+
+## Compliance Mapping
+
+FedGuard can enrich JSON findings with framework references (NIST 800-53, CMMC 2.0, FedRAMP families) using:
+
+```bash
+fedguard scan . --json --compliance-map
+```
+
+Details and caveats: [`docs/compliance-mapping.md`](docs/compliance-mapping.md)
 
 ## Phase 3 Readiness (Designed, Not Implemented)
 - Policy-pack control mappings supported by reserved scanner extension types
@@ -149,4 +162,4 @@ Rule engine is modular via `rules.Rule` interface and `rules.DefaultRules()` reg
 - AI output isolated from deterministic findings for compatibility with audit trails
 
 ## Example Output
-See [`examples/sample-scan-output.txt`](examples/sample-scan-output.txt), [`examples/sample-explain-output.txt`](examples/sample-explain-output.txt), [`examples/sample-report.json`](examples/sample-report.json), and [`examples/sample-explained-report.json`](examples/sample-explained-report.json).
+See [`examples/sample-scan-output.txt`](examples/sample-scan-output.txt), [`examples/sample-explain-output.txt`](examples/sample-explain-output.txt), [`examples/sample-report.json`](examples/sample-report.json), [`examples/sample-report-compliance.json`](examples/sample-report-compliance.json), and [`examples/sample-explained-report.json`](examples/sample-explained-report.json).

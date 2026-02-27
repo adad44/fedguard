@@ -148,5 +148,14 @@ Rule engine is modular via `rules.Rule` interface and `rules.DefaultRules()` reg
 - JSON schema versioned (`schema_version`) for future drift/comparison support
 - AI output isolated from deterministic findings for compatibility with audit trails
 
+## Hardened Deployment (Enterprise Baseline)
+A production-focused deployment package is available under [`deploy/`](deploy/), including:
+
+- hardened container build (`deploy/docker/Dockerfile.hardened`)
+- production compose profile (`deploy/docker-compose.prod.yml`)
+- secure env template (`deploy/.env.prod.example`)
+- systemd service hardening example (`deploy/fedguard.service`)
+- deployment checklist and operational guidance (`deploy/README.md`)
+
 ## Example Output
 See [`examples/sample-scan-output.txt`](examples/sample-scan-output.txt), [`examples/sample-explain-output.txt`](examples/sample-explain-output.txt), [`examples/sample-report.json`](examples/sample-report.json), and [`examples/sample-explained-report.json`](examples/sample-explained-report.json).
